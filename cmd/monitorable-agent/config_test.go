@@ -92,7 +92,7 @@ func TestShippedConfigsLoad(t *testing.T) {
 		t.Fatal("otlp_http exporter config missing or of the wrong type")
 	}
 	q := ec.QueueConfig.Get()
-	if q == nil || q.StorageID == nil || *q.StorageID != component.MustNewID("write_behind_storage") {
+	if q == nil || !q.StorageID.HasValue() || q.StorageID.Get().ComponentID() != component.MustNewID("write_behind_storage") {
 		t.Errorf("otlp_http sending_queue.storage = %v, want write_behind_storage", q)
 	}
 	wb, ok := cfg.Extensions[component.MustNewID("write_behind_storage")].(*writebehindstorage.Config)
