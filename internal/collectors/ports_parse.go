@@ -26,11 +26,13 @@ const (
 type TCPStateCounts [12]int
 
 // TCPStateLabels are the twelve state labels of hostmetrics v0.162.0, in its order.
+// Later versions send FIN_WAIT1, FIN_WAIT2 and no DELETE; these labels stay, because
+// the backend's stored series carry them.
 var TCPStateLabels = [12]string{"CLOSE_WAIT", "CLOSE", "CLOSING", "DELETE", "ESTABLISHED",
 	"FIN_WAIT_1", "FIN_WAIT_2", "LAST_ACK", "LISTEN", "SYN_SENT", "SYN_RECV", "TIME_WAIT"}
 
 // tcpStateCodes maps a label of TCPStateLabels to its kernel code. DELETE has
-// none: the kernel never prints it, and hostmetrics always reports it as 0.
+// none: the kernel never prints it, and hostmetrics always reported it as 0.
 var tcpStateCodes = map[string]uint8{
 	"ESTABLISHED": 0x01, "SYN_SENT": 0x02, "SYN_RECV": 0x03, "FIN_WAIT_1": 0x04,
 	"FIN_WAIT_2": 0x05, "TIME_WAIT": 0x06, "CLOSE": 0x07, "CLOSE_WAIT": 0x08,

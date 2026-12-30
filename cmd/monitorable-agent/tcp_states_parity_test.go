@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"maps"
 	"slices"
 	"testing"
 	"time"
@@ -86,7 +87,8 @@ func stateSet(m pmetric.Metric) map[string]bool {
 
 // TestTCPStateMetricMatchesHostmetrics compares the shape of the monitorable
 // receiver's system.network.connections with what the hostmetrics network
-// scraper emits on this host, so the backend converts both to the same series.
+// scraper emits on this host, so the backend converts both the same way. The
+// state labels differ in three known places, listed below.
 // Values are not compared: the two reads happen at different moments.
 func TestTCPStateMetricMatchesHostmetrics(t *testing.T) {
 	const name = "system.network.connections"
@@ -143,13 +145,24 @@ func TestTCPStateMetricMatchesHostmetrics(t *testing.T) {
 	if len(ourStates) != len(collectors.TCPStateLabels) {
 		t.Errorf("our states = %v, want the twelve labels", ourStates)
 	}
+	// Since v0.163.0 hostmetrics names two states as its library does and no
+	// longer sends DELETE, which was always 0. Our labels stay as they are: the
+	// backend's stored series carry them.
+	theirName := map[string]string{"FIN_WAIT_1": "FIN_WAIT1", "FIN_WAIT_2": "FIN_WAIT2", "DELETE": ""}
+	wantTheirs := map[string]bool{}
 	for _, label := range collectors.TCPStateLabels {
 		if !ourStates[label] {
 			t.Errorf("our states lack %s", label)
 		}
-		// hostmetrics may add FIN_WAIT1/FIN_WAIT2 (spec 5.4); each declared label is there.
-		if !theirStates[label] {
-			t.Errorf("hostmetrics no longer sends state %s: the label set changed", label)
+		name, renamed := theirName[label]
+		if !renamed {
+			name = label
 		}
+		if name != "" {
+			wantTheirs[name] = true
+		}
+	}
+	if !maps.Equal(theirStates, wantTheirs) {
+		t.Errorf("hostmetrics states = %v, want %v: the label set changed", theirStates, wantTheirs)
 	}
 }

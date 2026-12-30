@@ -98,6 +98,8 @@ internal/
   differences from hostmetrics: listeners sharing a port (`SO_REUSEPORT`) count one each,
   as `ss -ltn` shows them (the library merged them into one); and `FIN_WAIT_1`/`FIN_WAIT_2`
   carry the real counts (the library sent them as `FIN_WAIT1`/`FIN_WAIT2`, extra series).
+  Since collector v0.163.0 hostmetrics sends only `FIN_WAIT1`/`FIN_WAIT2` and no `DELETE`;
+  ours keep the twelve labels, which the stored series carry.
 - **Persistent export queue (Linux)**: the `otlp_http` exporter retries forever
   (`max_elapsed_time: 0`) with a `file_storage`-backed persistent queue at
   `/var/lib/monitorable/queue` (1440 requests); `newFactories()` in

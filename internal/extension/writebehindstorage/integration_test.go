@@ -14,6 +14,7 @@ import (
 	"go.opentelemetry.io/collector/component"
 	"go.opentelemetry.io/collector/config/configoptional"
 	"go.opentelemetry.io/collector/config/configretry"
+	"go.opentelemetry.io/collector/config/configstorage"
 	"go.opentelemetry.io/collector/exporter"
 	"go.opentelemetry.io/collector/exporter/exporterhelper"
 	"go.opentelemetry.io/collector/exporter/exportertest"
@@ -81,7 +82,7 @@ func startStack(t *testing.T, dir string, flushAfter time.Duration, logger *zap.
 	q := exporterhelper.NewDefaultQueueConfig()
 	q.NumConsumers = 2
 	q.QueueSize = 1440
-	q.StorageID = &wbID
+	q.StorageID = configoptional.Some(configstorage.ID(wbID))
 	retry := configretry.NewDefaultBackOffConfig()
 	retry.InitialInterval = 20 * time.Millisecond
 	retry.MaxInterval = 50 * time.Millisecond
