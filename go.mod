@@ -6,16 +6,16 @@ toolchain go1.27.5
 
 require (
 	github.com/anatol/smart.go v0.0.0-20260913233941-486c28b93357
-	github.com/coreos/go-systemd/v22 v22.7.0
+	github.com/coreos/go-systemd/v22 v22.8.0
 	github.com/docker/go-units v0.5.0
-	github.com/godbus/dbus/v5 v5.2.2
-	github.com/moby/moby/api v1.56.1
-	github.com/moby/moby/client v0.6.2
+	github.com/godbus/dbus/v5 v5.2.4
+	github.com/moby/moby/api v1.57.1
+	github.com/moby/moby/client v0.6.4
 	github.com/open-telemetry/opentelemetry-collector-contrib/extension/storage/filestorage v0.167.0
 	github.com/open-telemetry/opentelemetry-collector-contrib/processor/resourceprocessor v0.167.0
 	github.com/open-telemetry/opentelemetry-collector-contrib/receiver/hostmetricsreceiver v0.167.0
 	github.com/shirou/gopsutil/v4 v4.26.11
-	go.etcd.io/bbolt v1.5.0
+	go.etcd.io/bbolt v1.5.1
 	go.opentelemetry.io/collector/component v1.73.0
 	go.opentelemetry.io/collector/component/componenttest v0.167.0
 	go.opentelemetry.io/collector/config/configopaque v1.73.0
